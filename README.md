@@ -18,25 +18,25 @@ Built an automated assembly-line sorting and packaging entry for the ASME Taiwan
 
 Within our 3-person team, I was responsible for **Arduino-based motor control, circuit configuration, and hardware wiring**. I programmed and wired three MG996R servo motors to handle different mechanical tasks.
 
-Since the rules only allowed a single switch flip to start the run with no manual intervention afterward, I designed the code as a two-state (ON / OFF) automated sequence to control three MG996R servo motors over PWM pins.
+Since the rules only allowed a single switch flip to start the run with no manual intervention afterward, I designed the code as a two-state ('ON' / 'OFF') automated sequence to control three MG996R servo motors over PWM pins.
 
 How I Designed the Code for Competition Rules
 
-• Single-Flip Automation (ON State): Because we couldn't touch the machine once the match started, flipping the switch ON triggers a self-contained timed sequence (delay()), chaining the rail deployment and ball feeding automatically without needing external sensors or extra inputs.
+• **Single-Flip Automation ('ON' State):** Because we couldn't touch the machine once the match started, flipping the switch ON triggers a self-contained timed sequence ('delay()'), chaining the rail deployment and ball feeding automatically without needing external sensors or extra inputs.
 
-• Switch Debouncing: Used INPUT_PULLUP with a 50ms double-read check so mechanical bounce from flipping the switch wouldn't cause false triggers at the start of a run.
+• **Switch Debouncing:** Used 'INPUT_PULLUP' with a 50ms double-read check so mechanical bounce from flipping the switch wouldn't cause false triggers at the start of a run.
 
-• End-of-Run Reset (OFF State): To make pre-match setup and post-run recovery fast, flipping the switch back to OFF triggers the else branch—automatically stopping the continuous servo and rotating both gates back to their locked starting angles (90° and 0°).
+• **End-of-Run Reset ('OFF' State):** To make pre-match setup and post-run recovery fast, flipping the switch back to 'OFF' triggers the 'else' branch—automatically stopping the continuous servo and rotating both gates back to their locked starting angles (90° and 0°).
 
-• Preventing Jitter: Called detach() right after each servo finished moving to keep them from jittering and drawing extra current while waiting.
+• **Preventing Jitter:** Called detach() right after each servo finished moving to keep them from jittering and drawing extra current while waiting.
 
-How the Motors Operate
+**How the Motors Operate**
 
-• Slide Rail Gate (Servo 1): Moves first when switched ON, turning from 90° to 180° (0.5s delay) to release a rope latch so the slide rail can extend within size limits.
+• **Slide Rail Gate (Servo 1):** Moves first when switched 'ON', turning from 90° to 180° (0.5s delay) to release a rope latch so the slide rail can extend within size limits.
 
-• Feeder Gate (Servo 2): Opens right after the rail deploys, rotating from 0° to 90° to let the poured balls drop in and staying open for the rest of the cycle.
+• **Feeder Gate (Servo 2):** Opens right after the rail deploys, rotating from 0° to 90° to let the poured balls drop in and staying open for the rest of the cycle.
 
-• Ball Separator (Continuous Servo 3): Runs at the same time as the feeder gate. It spins forward for 15 seconds to feed balls out one by one, then reverses for 5 seconds to clear any leftover balls before stopping.
+• **Ball Separator (Continuous Servo 3):** Runs at the same time as the feeder gate. It spins forward for 15 seconds to feed balls out one by one, then reverses for 5 seconds to clear any leftover balls before stopping.
 
 You can see the whole setup running in the video above.
 
