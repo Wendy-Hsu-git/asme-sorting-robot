@@ -41,7 +41,7 @@ You can see the whole setup running in the video above.
     <td align="center" width="50%">
       <img width="100%" alt="ASME wiring setup" src="https://github.com/user-attachments/assets/b0e1eeb7-7327-4232-8690-5379c9871393" />
       <br />
-      <sub>Arduino motor control &amp; circuit wiring setup</sub>
+      <sub>Sample of Arduino motor control &amp; circuit wiring setup</sub>
     </td>
     <td align="center" width="50%">
       <img width="100%" alt="ASME team group photo" src="https://github.com/user-attachments/assets/92c061e7-861c-47ff-be68-c81c934faa02" />
