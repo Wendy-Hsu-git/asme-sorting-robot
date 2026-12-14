@@ -22,7 +22,7 @@ Since the rules only allowed a single switch flip to start the run with no manua
 
 How I Designed the Code for Competition Rules
 
-• **Single-Flip Automation ( `ON ` State):** Because we couldn't touch the machine once the match started, flipping the switch ON triggers a self-contained timed sequence ( `delay() `), chaining the rail deployment and ball feeding automatically without needing external sensors or extra inputs.
+• **Single-Flip Automation (`ON `State):** Because we couldn't touch the machine once the match started, flipping the switch ON triggers a self-contained timed sequence ( `delay() `), chaining the rail deployment and ball feeding automatically without needing external sensors or extra inputs.
 
 • **Switch Debouncing:** Used  `INPUT_PULLUP ` with a 50ms double-read check so mechanical bounce from flipping the switch wouldn't cause false triggers at the start of a run.
 
