@@ -16,7 +16,11 @@ Built an automated assembly-line sorting and packaging entry for the ASME Taiwan
 
 ## My Role &amp; Hardware Setup
 
-Within our 3-person team, I was responsible for **Arduino-based motor control, circuit configuration, and hardware wiring**.
+Within our 3-person team, I was responsible for **Arduino-based motor control, circuit configuration, and hardware wiring**. I programmed and wired three MG996R servo motors to handle different mechanical tasks:
+• Bottom Gate: Releases the slide rail so it can extend outward while staying within the required size constraints.
+• Feeder Gate: Blocks the balls while they are poured into the machine and opens to release them into the system.
+• Ball Separator: Singulates the balls so they pass through one by one.
+You can see how this mechanism works in the video above.
 
 <table>
   <tr>
